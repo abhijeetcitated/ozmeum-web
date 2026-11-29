@@ -82,6 +82,28 @@
   .section-lede {
     @apply mt-4 max-w-[36rem] text-pretty text-[17px] leading-7 text-fg-2;
   }
+  /* Long-form pages (/about, /privacy, /terms) */
+  .doc-prose section + section {
+    @apply mt-12;
+  }
+  .doc-prose h2 {
+    @apply text-[22px] font-semibold leading-8 tracking-[-0.02em] text-fg;
+  }
+  .doc-prose h3 {
+    @apply mt-6 text-[16px] font-semibold leading-6 text-fg;
+  }
+  .doc-prose p {
+    @apply mt-4 text-[16px] leading-7 text-fg-2;
+  }
+  .doc-prose ul {
+    @apply mt-4 list-disc space-y-2 pl-5 text-[16px] leading-7 text-fg-2 marker:text-fg-3;
+  }
+  .doc-prose strong {
+    @apply font-medium text-fg;
+  }
+  .doc-prose a {
+    @apply text-fg underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-white/60;
+  }
   /* Signature: quote-sheet line with a dotted leader */
   .leader {
     @apply min-w-4 flex-1 translate-y-[-4px] border-b border-dotted border-current opacity-30;

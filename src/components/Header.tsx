@@ -1,13 +1,16 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import Logo from './Logo';
 import { useClaim } from './claim/ClaimContext';
 
+// "/#demo" works from every page: ClaimLayout scrolls to the section once Home renders
 const NAV = [
-  { href: '#demo', label: 'Live demo' },
-  { href: '#margin', label: 'Margin math' },
-  { href: '#how', label: 'How it works' },
-  { href: '#faq', label: 'FAQ' },
+  { to: '/#demo', label: 'Live demo' },
+  { to: '/#margin', label: 'Margin math' },
+  { to: '/#how', label: 'How it works' },
+  { to: '/#faq', label: 'FAQ' },
+  { to: '/about', label: 'About' },
 ];
 
 export default function Header() {
@@ -20,9 +23,9 @@ export default function Header() {
         <Logo />
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
           {NAV.map((n) => (
-            <a key={n.href} href={n.href} className="text-sm text-fg-2 transition-colors hover:text-fg">
+            <Link key={n.to} to={n.to} className="text-sm text-fg-2 transition-colors hover:text-fg">
               {n.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="flex items-center gap-2">
@@ -44,9 +47,14 @@ export default function Header() {
         <nav className="border-t border-white/[0.08] bg-canvas md:hidden" aria-label="Mobile">
           <div className="container-x flex flex-col gap-1 py-4">
             {NAV.map((n) => (
-              <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="flex h-10 items-center rounded-lg px-2 text-[15px] text-fg-2 hover:bg-canvas-2">
+              <Link
+                key={n.to}
+                to={n.to}
+                onClick={() => setOpen(false)}
+                className="flex h-10 items-center rounded-lg px-2 text-[15px] text-fg-2 hover:bg-canvas-2"
+              >
                 {n.label}
-              </a>
+              </Link>
             ))}
             <button
               type="button"

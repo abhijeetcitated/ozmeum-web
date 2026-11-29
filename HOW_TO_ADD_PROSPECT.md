@@ -30,17 +30,27 @@ npm run build      # TypeScript check + dist/ folder banata hai
 npm run preview    # dist/ ko http://localhost:4173 pe serve karta hai
 ```
 
-### Optional: Claim form ko email se jodna (Web3Forms)
+### Claim form ko email se jodna (Web3Forms)
 
-1. https://web3forms.com pe free access key lo (apna email daalo, key mail me aayegi).
-2. Project root me `.env.local` file banao:
+1. https://web3forms.com pe free access key lo (`abhijeet@ozmeum.com` daalo, key mail me aayegi).
+2. **Sabse aasaan:** `src/config.ts` kholo aur ye line badlo:
 
-```bash
-VITE_WEB3FORMS_KEY=yaha-apni-key-paste-karo
-VITE_CONTACT_EMAIL=hello@ozmeum.com
+```ts
+const WEB3FORMS_ACCESS_KEY = 'PASTE_YOUR_KEY_HERE';   // ← yaha apni key paste karo
 ```
 
-Key nahi daali to bhi chalega — form automatically **mailto fallback** use karega (visitor ka email app khulega, request pre-filled).
+Ye key public hoti hai (Web3Forms ka design hi aisa hai), isliye GitHub pe commit karna safe hai.
+Ya phir Cloudflare me `VITE_WEB3FORMS_KEY` variable set karo — wo `config.ts` wali key ko override karega.
+
+Jab tak `PASTE_YOUR_KEY_HERE` hi likha hai, form Web3Forms ko call nahi karta — seedha **mailto fallback** chalta hai (visitor ka email app khulta hai, request pre-filled, `abhijeet@ozmeum.com` pe). Spam se bachne ke liye form me hidden `botcheck` honeypot already laga hai.
+
+### Microsoft Clarity (optional analytics)
+
+1. https://clarity.microsoft.com pe project banao → **Settings → Overview** se Project ID copy karo.
+2. Cloudflare me variable set karo: `VITE_CLARITY_ID=tumhara-project-id` (local ke liye `.env.local` me).
+3. Redeploy karo. Clarity **sirf** `/`, `/about`, `/privacy`, `/terms` pe load hoga — `/p/*` aur `/embed/*` pe kabhi nahi. Privacy policy bhi yahi promise karti hai, to `useClarity()` ko kisi aur page me mat lagana.
+
+ID khali hai to Clarity bilkul load nahi hota.
 
 > ⚠️ Site pe kahin bhi credit-card form nahi hai — aur nahi banana. Invoice hamesha staging approval ke baad bahar se (Stripe/PayPal/Wise invoice link) bhejo.
 
@@ -137,7 +147,8 @@ Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **
 |---|---|
 | `NODE_VERSION` | `20` |
 | `VITE_WEB3FORMS_KEY` | tumhari Web3Forms key (optional) |
-| `VITE_CONTACT_EMAIL` | `hello@ozmeum.com` (ya jo bhi email) |
+| `VITE_CONTACT_EMAIL` | `abhijeet@ozmeum.com` (optional, default yahi hai) |
+| `VITE_CLARITY_ID` | Clarity project ID (optional) |
 
 **Save and Deploy** dabao. 1–2 minute me `https://ozmeum-web.pages.dev` pe site live.
 

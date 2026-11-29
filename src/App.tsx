@@ -8,6 +8,9 @@ const Home = lazy(() => import('./pages/Home'));
 const Prospect = lazy(() => import('./pages/Prospect'));
 const Embed = lazy(() => import('./pages/Embed'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const About = lazy(() => import('./pages/About'));
+const Privacy = lazy(() => import('./pages/Privacy'));
+const Terms = lazy(() => import('./pages/Terms'));
 
 export default function App() {
   return (
@@ -16,6 +19,9 @@ export default function App() {
         <Route path="/embed/:slug" element={<Embed />} />
         <Route element={<ClaimLayout />}>
           <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/terms" element={<Terms />} />
           <Route path="/p/:slug" element={<Prospect />} />
           <Route path="*" element={<NotFound />} />
         </Route>

@@ -6,10 +6,12 @@ import FinalCTA from '../sections/FinalCTA';
 import Hero from '../sections/Hero';
 import HowItWorks from '../sections/HowItWorks';
 import MarginMath from '../sections/MarginMath';
+import { useClarity } from '../lib/clarity';
 import { usePageMeta } from '../lib/usePageMeta';
 
 export default function Home() {
   usePageMeta('Ozmeum — 48-Hour White-Label Lead Calculators for Agencies ($249 Flat)');
+  useClarity(); // marketing pages only — never /p/* or /embed/*
   return (
     <>
       <Header />

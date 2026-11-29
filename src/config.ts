@@ -1,12 +1,30 @@
+/**
+ * Web3Forms access key for the "Request staging" form.
+ * Get a free key at https://web3forms.com (it is public by design — safe to commit).
+ * Paste it below, or set VITE_WEB3FORMS_KEY in Cloudflare to override.
+ * While this is still the placeholder, the form falls back to opening the visitor's email app.
+ */
+const WEB3FORMS_ACCESS_KEY = 'PASTE_YOUR_KEY_HERE';
+const WEB3FORMS_PLACEHOLDER = 'PASTE_YOUR_KEY_HERE';
+
+const web3formsKey = import.meta.env.VITE_WEB3FORMS_KEY || WEB3FORMS_ACCESS_KEY;
+
 export const SITE = {
   name: 'Ozmeum',
+  founder: 'Abhijeet Pratap Singh',
   /** Production origin — used in embed snippets shown to agencies. */
   url: 'https://ozmeum.com',
   price: 249,
-  contactEmail: import.meta.env.VITE_CONTACT_EMAIL || 'hello@ozmeum.com',
-  /** Public Web3Forms access key (safe to expose client-side). Empty = mailto fallback. */
-  web3formsKey: import.meta.env.VITE_WEB3FORMS_KEY || '',
+  contactEmail: import.meta.env.VITE_CONTACT_EMAIL || 'abhijeet@ozmeum.com',
+  web3formsKey,
+  /** False while the key is still the placeholder — the form then uses the mailto fallback. */
+  web3formsReady: Boolean(web3formsKey) && web3formsKey !== WEB3FORMS_PLACEHOLDER,
+  /** Microsoft Clarity project ID. Empty = Clarity is not loaded at all. Marketing pages only. */
+  clarityId: import.meta.env.VITE_CLARITY_ID || '',
 } as const;
+
+/** Date shown on /privacy and /terms. Update it whenever either policy changes. */
+export const POLICY_UPDATED = 'November 29, 2026';
 
 /** Typical agency resale pricing used in the margin math. */
 export const AGENCY_MATH = {

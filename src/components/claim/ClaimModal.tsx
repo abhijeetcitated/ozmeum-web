@@ -32,7 +32,12 @@ export default function ClaimModal({ prefill, onClose }: { prefill: ClaimPrefill
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
-    if (fd.get('botcheck')) return;
+    // Honeypot: humans never see or tick this box, bots that fill every field do.
+    const botcheck = fd.get('botcheck') === 'on';
+    if (botcheck) {
+      setStatus('sent');
+      return;
+    }
     const data = {
       name: String(fd.get('name') ?? ''),
       email: String(fd.get('email') ?? ''),
@@ -45,7 +50,7 @@ export default function ClaimModal({ prefill, onClose }: { prefill: ClaimPrefill
     };
     setStatus('sending');
 
-    if (SITE.web3formsKey) {
+    if (SITE.web3formsReady) {
       try {
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
@@ -55,6 +60,7 @@ export default function ClaimModal({ prefill, onClose }: { prefill: ClaimPrefill
             subject: `New staging request — ${data.agency || data.name}`,
             from_name: 'Ozmeum.com',
             replyto: data.email,
+            botcheck: false, // Web3Forms also checks this server-side
             ...data,
           }),
         });
@@ -163,7 +169,7 @@ export default function ClaimModal({ prefill, onClose }: { prefill: ClaimPrefill
                   className="input h-auto resize-none py-2"
                 />
               </Field>
-              <input type="checkbox" name="botcheck" tabIndex={-1} className="hidden" aria-hidden="true" />
+              <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" style={{ display: 'none' }} aria-hidden="true" />
             </div>
 
             <button type="submit" disabled={status === 'sending'} className="btn-primary mt-6 w-full">
@@ -171,6 +177,16 @@ export default function ClaimModal({ prefill, onClose }: { prefill: ClaimPrefill
               {status === 'sending' ? 'Sending' : 'Request my staging link'}
             </button>
             <p className="mt-3 text-center text-sm text-fg-3">No card needed. This site never asks for payment details.</p>
+            <p className="mt-2 text-center text-xs text-fg-3">
+              By sending this you agree to our{' '}
+              <a href="/terms" target="_blank" rel="noopener" className="text-fg-2 underline decoration-white/20 underline-offset-4 hover:text-fg">
+                terms
+              </a>{' '}
+              and{' '}
+              <a href="/privacy" target="_blank" rel="noopener" className="text-fg-2 underline decoration-white/20 underline-offset-4 hover:text-fg">
+                privacy policy
+              </a>
+            </p>
           </form>
         )}
       </div>
