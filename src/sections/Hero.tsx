@@ -40,7 +40,7 @@ export default function Hero() {
 function HeroVisual() {
   const roof = { brand: '#c2410c' };
   return (
-    <div className="relative min-w-0 pb-36 sm:pb-36" aria-label="Example: a roofing client's cost calculator on a staging link, with a $249 invoice due after approval" role="img">
+    <div className="relative min-w-0 pb-36 sm:pb-36" aria-label="Sample with a made-up business: a roofing client's cost calculator on a staging link, with a $249 invoice due after approval" role="img">
       {/* Staging window */}
       <div className="overflow-hidden rounded-2xl border border-white/10 bg-canvas-1 shadow-float" aria-hidden="true">
         <div className="flex h-10 items-center gap-4 border-b border-white/[0.08] px-4">
@@ -111,8 +111,8 @@ function HeroVisual() {
       >
         <div className="px-5 pb-5 pt-4 text-[13px] leading-6">
           <div className="flex items-baseline justify-between border-b border-dashed border-neutral-300 pb-3">
-            <span className="font-semibold">Invoice 0148</span>
-            <span className="font-mono text-xs text-neutral-500">to Northstar SEO</span>
+            <span className="font-semibold">Sample invoice</span>
+            <span className="font-mono text-xs text-neutral-500">to your agency</span>
           </div>
           <div className="mt-3 space-y-1">
             <LedgerLine tone="paper" label="Roof calculator, white-label" value="$249" />

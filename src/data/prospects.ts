@@ -26,10 +26,10 @@ export interface Prospect {
   cityMultiplier: number;
   /** The keyword this calculator page should rank for. */
   targetKeyword: string;
-  /** Monthly US search volume for targetKeyword (from Ahrefs / Semrush / GKP). */
-  monthlySearches: number;
-  /** One-line observation about the client's competitors (Agency View only). */
-  competitorNote: string;
+  /** Monthly US search volume for targetKeyword. Only a looked-up figure goes here; leave it out if you have none. */
+  monthlySearches?: number;
+  /** One-line observation about the client's competitors (Agency View only). Only what you saw on their sites. */
+  competitorNote?: string;
 
   // ── Optional ──────────────────────────────────────────────────────────────
   /** Button text on the calculator. Defaults to the industry default. */
@@ -38,38 +38,36 @@ export interface Prospect {
   city?: string;
   /** If set, real leads POST here (GHL / Zapier / Make / HubSpot webhook). Leave empty for demo mode. */
   webhookUrl?: string;
+  /** True for a made-up business. The page is labelled "Sample" and shows no search or competitor figures. */
+  sample?: boolean;
 }
 
 export const prospects: Prospect[] = [
   {
-    // SAMPLE — replace keyword volume & competitor note with your own research
+    // SAMPLE: a made-up business. No search volume or competitor claims on it.
+    sample: true,
     slug: 'apex-roofing-dallas',
-    agencyName: 'Northstar SEO Partners',
+    agencyName: 'Sample agency',
     clientName: 'Apex Roofing Dallas',
     clientWebsite: 'apexroofingdallas.com',
     calculatorType: 'roofing',
     primaryColor: '#c2410c',
     cityMultiplier: 0.96,
     targetKeyword: 'roof replacement cost dallas',
-    monthlySearches: 1900,
-    competitorNote:
-      'None of the top 5 map-pack roofers in Dallas offer an instant estimate — searchers bounce to national cost guides instead of booking.',
     ctaText: 'Get my free roof inspection',
     city: 'Dallas, TX',
   },
   {
-    // SAMPLE — replace keyword volume & competitor note with your own research
+    // SAMPLE: a made-up business. No search volume or competitor claims on it.
+    sample: true,
     slug: 'lumina-dental-austin',
-    agencyName: 'Brightline Digital',
+    agencyName: 'Sample agency',
     clientName: 'Lumina Dental Austin',
     clientWebsite: 'luminadentalaustin.com',
     calculatorType: 'medspa',
     primaryColor: '#0e7490',
     cityMultiplier: 1.06,
     targetKeyword: 'dental implants cost austin',
-    monthlySearches: 1300,
-    competitorNote:
-      'Competing Austin practices say "call for pricing" — a transparent price + monthly payment view is a clear differentiator for high-intent searchers.',
     ctaText: 'Check my monthly payment',
     city: 'Austin, TX',
   },
