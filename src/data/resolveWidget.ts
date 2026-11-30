@@ -11,6 +11,7 @@ export function prospectWidget(p: Prospect): WidgetConfig {
     primaryColor: normalizeHex(p.primaryColor),
     ctaText: p.ctaText ?? CALCULATORS[p.calculatorType].demoCta,
     cityMultiplier: p.cityMultiplier,
+    treatmentMenu: p.treatmentMenu,
     webhookUrl: p.webhookUrl,
   };
 }

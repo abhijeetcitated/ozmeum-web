@@ -9,7 +9,7 @@ const STEPS = [
   {
     time: 'Within 48 hours',
     title: 'Review the live staging link',
-    body: 'Click through the working calculator with the client’s branding and local pricing. Ask for changes before you pay.',
+    body: 'Click through the working calculator with the client’s branding and their own prices. Ask for changes before you pay.',
   },
   {
     time: 'After approval',

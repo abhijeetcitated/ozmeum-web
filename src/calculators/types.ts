@@ -1,4 +1,6 @@
 export type CalculatorType = 'roofing' | 'solar' | 'remodel' | 'medspa';
+/** Which treatment list the medspa calculator shows. */
+export type TreatmentMenu = 'dental' | 'aesthetic';
 
 export interface QuoteSummary {
   /** Headline estimate, e.g. "$14,200 – $19,800" */

@@ -4,8 +4,9 @@ import RoofingCalculator from '../../calculators/RoofingCalculator';
 import SolarCalculator from '../../calculators/SolarCalculator';
 import RemodelCalculator from '../../calculators/RemodelCalculator';
 import MedSpaCalculator from '../../calculators/MedSpaCalculator';
+import AestheticCalculator from '../../calculators/AestheticCalculator';
 import { CALCULATORS } from '../../calculators/meta';
-import type { CalculatorProps, CalculatorType, QuoteSummary } from '../../calculators/types';
+import type { CalculatorProps, CalculatorType, QuoteSummary, TreatmentMenu } from '../../calculators/types';
 import { brandVars } from '../../lib/color';
 import { initials } from '../../lib/format';
 import { sendLead } from '../../lib/leads';
@@ -23,6 +24,8 @@ export interface WidgetConfig {
   primaryColor: string;
   ctaText: string;
   cityMultiplier?: number;
+  /** medspa only. 'aesthetic' = a med spa menu with no financing step. Default is the dental + financing menu. */
+  treatmentMenu?: TreatmentMenu;
   /** Real lead destination. Empty → demo mode (nothing is sent anywhere). */
   webhookUrl?: string;
 }
@@ -34,13 +37,15 @@ const STEP_LABEL: Record<Step, string> = { calc: 'Estimate', lead: 'Your details
  * The 100% white-label widget. Nothing in here may reference Ozmeum —
  * it renders identically inside the homepage demo, /p/:slug and /embed/:slug.
  */
-export default function CalculatorWidget({ type, brandName, primaryColor, ctaText, cityMultiplier = 1, webhookUrl }: WidgetConfig) {
+export default function CalculatorWidget({ type, brandName, primaryColor, ctaText, cityMultiplier = 1, treatmentMenu, webhookUrl }: WidgetConfig) {
   const [step, setStep] = useState<Step>('calc');
   const [quote, setQuote] = useState<QuoteSummary | null>(null);
   const [firstName, setFirstName] = useState('');
   const [demo, setDemo] = useState(false);
   const meta = CALCULATORS[type];
-  const Calc = COMPONENTS[type];
+  const aesthetic = type === 'medspa' && treatmentMenu === 'aesthetic';
+  const Calc = aesthetic ? AestheticCalculator : COMPONENTS[type];
+  const title = aesthetic ? 'Treatment cost estimator' : meta.title;
   const brand = brandName.trim() || 'Your brand';
   const cta = ctaText || meta.demoCta;
 
@@ -50,7 +55,7 @@ export default function CalculatorWidget({ type, brandName, primaryColor, ctaTex
         <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand text-xs font-semibold text-brand-contrast">{initials(brand)}</div>
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold leading-5">{brand}</p>
-          <p className="truncate text-xs leading-4 text-neutral-500">{meta.title}</p>
+          <p className="truncate text-xs leading-4 text-neutral-500">{title}</p>
         </div>
         <StepMeter step={step} />
       </div>
@@ -77,7 +82,7 @@ export default function CalculatorWidget({ type, brandName, primaryColor, ctaTex
               const res = await sendLead(webhookUrl, {
                 ...lead,
                 brand,
-                calculator: meta.title,
+                calculator: title,
                 estimate: quote.estimate,
                 details: Object.fromEntries(quote.details.map((d) => [d.label, d.value])),
               });

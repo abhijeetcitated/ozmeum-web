@@ -1,4 +1,4 @@
-import type { CalculatorType } from '../calculators/types';
+import type { CalculatorType, TreatmentMenu } from '../calculators/types';
 
 /**
  * ─────────────────────────────────────────────────────────────────────────────
@@ -24,12 +24,16 @@ export interface Prospect {
   primaryColor: string;
   /** Local price index vs US average. 1 = national avg, 1.15 = 15% pricier market. */
   cityMultiplier: number;
-  /** The keyword this calculator page should rank for. */
-  targetKeyword: string;
+  /** The keyword this calculator page should rank for. Leave it out if you did not look one up. */
+  targetKeyword?: string;
   /** Monthly US search volume for targetKeyword. Only a looked-up figure goes here; leave it out if you have none. */
   monthlySearches?: number;
   /** One-line observation about the client's competitors (Agency View only). Only what you saw on their sites. */
   competitorNote?: string;
+  /** What you saw on the client's own site, with the date (Agency View only). Only what you saw. */
+  siteNote?: string;
+  /** medspa only. 'aesthetic' = a med spa menu (injectables, laser, facials) with no financing step. */
+  treatmentMenu?: TreatmentMenu;
 
   // ── Optional ──────────────────────────────────────────────────────────────
   /** Button text on the calculator. Defaults to the industry default. */
@@ -70,6 +74,70 @@ export const prospects: Prospect[] = [
     targetKeyword: 'dental implants cost austin',
     ctaText: 'Check my monthly payment',
     city: 'Austin, TX',
+  },
+
+  // Batch 1 (30 Nov 2026). Real businesses. Colours were read from each site in a browser on that day.
+  // No search volume and no competitor note: none was looked up. cityMultiplier 1 = no local price basis.
+  {
+    slug: 'rock-solid-roofing-bend',
+    agencyName: 'Caston',
+    clientName: 'Rock Solid Roofing',
+    clientWebsite: 'rocksolidroofing.us',
+    calculatorType: 'roofing',
+    primaryColor: '#bf0600',
+    cityMultiplier: 1,
+    city: 'Bend, OR',
+    siteNote: 'We opened 12 pages of rocksolidroofing.us on 30 Nov 2026 and found no price calculator.',
+  },
+  {
+    slug: 'deo-kitchen-bath-hoboken',
+    agencyName: 'KayBee Web Design',
+    clientName: 'DEO Kitchen & Bath',
+    clientWebsite: 'deokitchenandbath.com',
+    calculatorType: 'remodel',
+    primaryColor: '#000000',
+    cityMultiplier: 1,
+    ctaText: 'Book my free consultation',
+    city: 'Hoboken, NJ',
+    siteNote: 'We opened 44 pages of deokitchenandbath.com on 30 Nov 2026 and found no price calculator.',
+  },
+  {
+    slug: 'one-magnificent-med-spa',
+    agencyName: 'Olive Street Design',
+    clientName: 'One Magnificent Med Spa',
+    clientWebsite: 'www.onemagnificentmedspa.com',
+    calculatorType: 'medspa',
+    treatmentMenu: 'aesthetic',
+    primaryColor: '#bf9664',
+    cityMultiplier: 1,
+    ctaText: 'Request my appointment',
+    city: 'Wilmette, IL',
+    siteNote: 'We opened 28 pages of onemagnificentmedspa.com on 30 Nov 2026 and found no price calculator.',
+  },
+  {
+    slug: 'ed-moran-roofing-toledo',
+    agencyName: 'Perfect Media Studio',
+    clientName: 'Ed Moran Roofing',
+    clientWebsite: 'edmoranroofing.com',
+    calculatorType: 'roofing',
+    primaryColor: '#aba69b',
+    cityMultiplier: 1,
+    ctaText: 'Get my free estimate',
+    city: 'Toledo, OH',
+    siteNote: 'We opened 25 pages of edmoranroofing.com on 30 Nov 2026 and found no price calculator.',
+  },
+  {
+    slug: 'serenity-medaesthetics',
+    agencyName: 'Vibrandt Websites',
+    clientName: 'Serenity MedAesthetics',
+    clientWebsite: 'serenitymedaesthetics.com',
+    calculatorType: 'medspa',
+    treatmentMenu: 'aesthetic',
+    primaryColor: '#207cfe',
+    cityMultiplier: 1,
+    ctaText: 'Book my consultation',
+    city: 'Youngsville, LA',
+    siteNote: 'We opened 50 pages of serenitymedaesthetics.com on 30 Nov 2026 and found no price calculator.',
   },
 ];
 
