@@ -4,7 +4,7 @@ const STEPS = [
   {
     time: '5 minutes',
     title: 'Send the client’s URL and webhook',
-    body: 'Their website, brand color and where leads should land: GoHighLevel, Zapier, HubSpot or an inbox.',
+    body: 'Their website, brand color and where leads should land: their CRM or an inbox, through a Zapier or Make webhook.',
   },
   {
     time: 'Within 48 hours',
