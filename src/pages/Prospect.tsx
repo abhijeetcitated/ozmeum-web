@@ -27,10 +27,27 @@ const PAGE_PATH: Record<CalculatorType, string> = {
   medspa: 'treatment-cost-calculator',
 };
 const AUDIENCE: Record<CalculatorType, string> = { roofing: 'homeowner', solar: 'homeowner', remodel: 'homeowner', medspa: 'patient' };
+const KIND: Record<CalculatorType, string> = {
+  roofing: 'roof replacement cost',
+  solar: 'solar savings',
+  remodel: 'remodel cost',
+  medspa: 'treatment cost',
+};
 
-// Lead-math assumptions, shown openly in Agency View
-const TOP3_CTR = 0.08;
-const COMPLETION = 0.12;
+/** The one plain line every real demo carries: who made it, that the client is not involved, that prices are samples. */
+function DemoNotice({ p, light }: { p: ProspectT; light?: boolean }) {
+  if (p.sample) return null;
+  return (
+    <p
+      className={`rounded-lg border px-4 py-3 text-sm leading-6 ${light ? 'border-neutral-900/15 bg-white text-neutral-700' : 'border-gold/40 text-fg-2'}`}
+      data-demo-notice
+    >
+      {light
+        ? `This is a demo. It was not made or approved by ${p.clientName}, nothing is installed on ${p.clientWebsite}, and the prices are sample figures.`
+        : `This is a demo made by Ozmeum on ozmeum.com. Ozmeum has no relationship with ${p.clientName}, nothing is installed on ${p.clientWebsite}, and the prices are sample figures.`}
+    </p>
+  );
+}
 
 export default function Prospect() {
   const { slug } = useParams();
@@ -41,7 +58,7 @@ export default function Prospect() {
   usePageMeta(
     p
       ? clientView
-        ? `${p.clientName} — ${p.sample ? 'Sample preview' : 'Instant estimate preview'}`
+        ? `${p.clientName} — ${p.sample ? 'Sample preview' : 'Demo preview'}`
         : p.sample
           ? `${p.clientName} · Sample demo`
           : `${p.clientName} · Private demo for ${p.agencyName}`
@@ -70,8 +87,6 @@ function AgencyView({ p, onClientView }: { p: ProspectT; onClientView: () => voi
   const widget = prospectWidget(p);
   const meta = CALCULATORS[p.calculatorType];
   const searches = p.sample ? undefined : p.monthlySearches;
-  const clicks = searches ? Math.round(searches * TOP3_CTR) : 0;
-  const leads = Math.max(1, Math.round(clicks * COMPLETION));
   const dayOne = AGENCY_MATH.setupCharge - SITE.price;
   const deployLabel = p.sample
     ? `Get one like this for your client in 48h — ${usd(SITE.price)}, pay after staging`
@@ -86,7 +101,7 @@ function AgencyView({ p, onClientView }: { p: ProspectT; onClientView: () => voi
             agencyName: p.agencyName,
             clientWebsite: p.clientWebsite,
             calculatorType: p.calculatorType,
-            notes: `Deploy for ${p.clientName} (${p.clientWebsite}). Keyword: "${p.targetKeyword}".`,
+            notes: `Deploy for ${p.clientName} (${p.clientWebsite}).${p.targetKeyword ? ` Keyword: "${p.targetKeyword}".` : ''}`,
           },
     );
 
@@ -135,13 +150,19 @@ function AgencyView({ p, onClientView }: { p: ProspectT; onClientView: () => voi
             {p.sample ? `Sample demo. ${p.clientName} is a made-up business, and the prices are sample figures.` : `Prepared for ${p.agencyName}`}
           </p>
           <h1 className="mt-3 text-balance text-[36px] font-semibold leading-[1.06] tracking-[-0.03em] sm:text-[52px]">
-            {p.sample ? 'What a demo for your client looks like' : `The instant-quote calculator ${p.clientName} is missing`}
+            {p.sample ? 'What a demo for your client looks like' : `A ${KIND[p.calculatorType]} calculator demo for ${p.clientName}`}
           </h1>
           <p className="mt-6 max-w-[40rem] text-pretty text-[18px] leading-7 text-fg-2">
-            {p.sample ? 'Built for your client’s site' : `Built for ${p.clientWebsite}`}
-            {p.city ? ` in ${p.city}` : ''}, with their branding, their button text and local pricing, and leads routed straight to their CRM.
-            Ready for {p.sample ? 'you' : p.agencyName} to resell in 48 hours.
+            {p.sample ? 'Built for your client’s site' : `Made as a demo for ${p.clientWebsite}`}
+            {p.city ? ` in ${p.city}` : ''}, in their brand color and with their button text. The prices are sample figures, and the client’s own
+            prices go in before anything is live. Leads go to a webhook you or your client controls. A staging link for{' '}
+            {p.sample ? 'you' : p.agencyName} in 48 hours.
           </p>
+          {!p.sample && (
+            <div className="mt-6">
+              <DemoNotice p={p} />
+            </div>
+          )}
         </div>
 
         <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -150,28 +171,28 @@ function AgencyView({ p, onClientView }: { p: ProspectT; onClientView: () => voi
               <p className="text-sm text-fg-3">In a demo built for you</p>
               <p className="mt-2 text-[17px] font-semibold leading-6 tracking-[-0.01em] text-fg">Your client’s keyword, with looked-up numbers</p>
               <p className="mt-4 max-w-[38rem] text-[15px] leading-6 text-fg-2">
-                This space shows the monthly search volume for a keyword like “{p.targetKeyword}”, with its source, and what the competing
-                sites offer today. This sample shows neither, because the business is made up.
+                This space shows what we saw on your client’s own site, with the date, and a looked-up search volume when there is one. This
+                sample shows neither, because the business is made up.
               </p>
             </div>
           ) : (
             <>
-              <div className="rounded-2xl border border-white/10 bg-canvas-1 p-6">
-                <p className="text-sm text-fg-3">Keyword opportunity</p>
-                <p className="mt-2 text-[17px] font-semibold leading-6 tracking-[-0.01em] text-fg">“{p.targetKeyword}”</p>
-                {searches ? (
-                  <>
-                    <dl className="mt-4 space-y-2 text-sm">
-                      <Row label="Monthly searches" value={num(searches)} strong />
-                      <Row label={`Clicks in the top 3, ~${TOP3_CTR * 100}% CTR`} value={`~${num(clicks)}/mo`} />
-                      <Row label={`Leads, ~${COMPLETION * 100}% complete it`} value={`~${num(leads)}/mo`} strong />
-                    </dl>
-                    <p className="mt-4 text-xs text-fg-3">A rough guide. Click-through and completion rates vary with ranking and offer.</p>
-                  </>
-                ) : (
-                  <p className="mt-4 text-sm leading-6 text-fg-2">The page this calculator sits on is built to rank for this search.</p>
-                )}
-              </div>
+              {p.siteNote && (
+                <div className="rounded-2xl border border-white/10 bg-canvas-1 p-6 md:col-span-2">
+                  <p className="text-sm text-fg-3">What we saw on {p.clientWebsite}</p>
+                  <p className="mt-2 text-[15px] leading-6 text-fg-2">{p.siteNote}</p>
+                </div>
+              )}
+
+              {p.targetKeyword && searches && (
+                <div className="rounded-2xl border border-white/10 bg-canvas-1 p-6">
+                  <p className="text-sm text-fg-3">Looked-up search volume</p>
+                  <p className="mt-2 text-[17px] font-semibold leading-6 tracking-[-0.01em] text-fg">“{p.targetKeyword}”</p>
+                  <dl className="mt-4 space-y-2 text-sm">
+                    <Row label="Monthly searches" value={num(searches)} strong />
+                  </dl>
+                </div>
+              )}
 
               {p.competitorNote && (
                 <div className="rounded-2xl border border-white/10 bg-canvas-1 p-6">
@@ -264,7 +285,7 @@ function ClientView({ p, onExit }: { p: ProspectT; onExit: () => void }) {
   const POINTS = [
     { title: 'Answers the price question at 11pm', body: `Every ${audience} gets a realistic number on the spot, instead of leaving to “think about it”.` },
     { title: 'Leads arrive with the details', body: 'Name, phone and email, plus every answer and the estimate they saw, straight into your CRM.' },
-    { title: 'Your brand and your prices', body: `${p.clientName}'s colors and local pricing, so the estimate lines up with what you quote.` },
+    { title: 'Your brand and your prices', body: 'Your colors and your own price list, so the estimate lines up with what you quote.' },
   ];
 
   return (
@@ -273,7 +294,7 @@ function ClientView({ p, onExit }: { p: ProspectT; onExit: () => void }) {
         <div className="container-x flex h-16 items-center gap-3">
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand text-xs font-semibold text-brand-contrast">{initials(p.clientName)}</span>
           <span className="font-medium">{p.clientName}</span>
-          <span className="ml-auto text-sm text-neutral-500">{p.sample ? 'Sample preview' : 'Preview'}</span>
+          <span className="ml-auto text-sm text-neutral-500">{p.sample ? 'Sample preview' : 'Demo preview'}</span>
         </div>
       </header>
 
@@ -283,6 +304,11 @@ function ClientView({ p, onExit }: { p: ProspectT; onExit: () => void }) {
             Instant estimates for everyone who lands on {p.clientWebsite}
           </h1>
           <p className="mt-4 text-[18px] leading-7 text-neutral-600">Try it the way a {audience} would, then see the lead it creates.</p>
+          {!p.sample && (
+            <div className="mt-6">
+              <DemoNotice p={p} light />
+            </div>
+          )}
         </div>
 
         <div className="mt-10 overflow-hidden rounded-2xl border border-neutral-900/10 bg-white shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
