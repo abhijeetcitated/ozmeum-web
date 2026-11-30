@@ -11,7 +11,8 @@ export interface LeadPayload {
 
 /**
  * Sends a lead straight from the visitor's browser to the client's webhook
- * (GoHighLevel inbound webhook, Zapier/Make catch hook, HubSpot form endpoint, etc.).
+ * (a Zapier or Make catch hook, or any endpoint that accepts a form-encoded POST).
+ * Not proven for GoHighLevel: its workflow Inbound Webhook documents JSON as the only format.
  * Nothing touches Ozmeum servers — we store zero lead PII.
  *
  * Uses form-encoded `no-cors` POST so it works with webhooks that don't send CORS headers.

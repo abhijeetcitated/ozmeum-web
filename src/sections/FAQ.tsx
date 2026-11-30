@@ -12,7 +12,7 @@ const FAQS = [
   },
   {
     q: 'Where do the leads go?',
-    a: 'Straight from the visitor’s browser to your client’s webhook in GoHighLevel, Zapier, Make or HubSpot, or to an inbox through one of those. Each lead carries the contact details, every calculator input and the estimate shown. We store no lead data, and leads never pass through our servers.',
+    a: 'Straight from the visitor’s browser to a webhook your client controls, such as a Zapier or Make webhook, and from there to their CRM or inbox. We test it with their real webhook on staging, before you approve. Each lead carries the contact details, every calculator input and the estimate shown. We store no lead data, and leads never pass through our servers.',
   },
   {
     q: 'What if I don’t like the staging link?',

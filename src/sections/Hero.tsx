@@ -116,7 +116,7 @@ function HeroVisual() {
           </div>
           <div className="mt-3 space-y-1">
             <LedgerLine tone="paper" label="Roof calculator, white-label" value="$249" />
-            <LedgerLine tone="paper" label="Leads to GoHighLevel" value="incl." />
+            <LedgerLine tone="paper" label="Leads to your CRM webhook" value="incl." />
             <LedgerLine tone="paper" label="Due" value="after approval" strong accent />
           </div>
         </div>
